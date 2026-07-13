@@ -21,7 +21,7 @@ public class EntityStat : MonoBehaviour
         public MathType mathType;
         public float Value;
     }
-
+    [System.Serializable]
     struct StatValue
     {
         public string Key;
@@ -34,12 +34,11 @@ public class EntityStat : MonoBehaviour
         new StatValue{ Key = "defense", Value = 0 },
         new StatValue{ Key = "increaseDamage", Value = 0 },
         new StatValue{ Key = "critPer", Value = 30 },
-        new StatValue{ Key = "critMul", Value = 0 },
+        new StatValue{ Key = "critMul", Value = 1 },
         new StatValue{ Key = "hurtDamage", Value = 0 },
         new StatValue{ Key = "atkSpeed", Value = 1 },
         new StatValue{ Key = "moveSpeed", Value = 3 },
     };
-
     public void Start()
     {
         foreach (StatValue val in defaultStat)

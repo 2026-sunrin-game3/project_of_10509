@@ -272,6 +272,8 @@ GameObject:
   - component: {fileID: 459041037}
   - component: {fileID: 459041038}
   - component: {fileID: 459041039}
+  - component: {fileID: 459041040}
+  - component: {fileID: 459041041}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
@@ -454,6 +456,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1f63452c7c849243baec1b326a9bca3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rotate
+--- !u!114 &459041040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459041033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d0851b70d2a954398347e20cb52fb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityStat
+  defaultStat:
+  - Key: attackDamage
+    Value: 3
+  - Key: defense
+    Value: 0
+  - Key: increaseDamage
+    Value: 0
+  - Key: critPer
+    Value: 30
+  - Key: critMul
+    Value: 0
+  - Key: hurtDamage
+    Value: 0
+  - Key: atkSpeed
+    Value: 1
+  - Key: moveSpeed
+    Value: 3
+--- !u!114 &459041041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459041033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bdc49f695d6b8c44b3ec4f25a373d59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
+  health: {fileID: 0}
+  stat: {fileID: 0}
+  rigid: {fileID: 0}
+  direction: 0
+  groundMask_:
+    serializedVersion: 2
+    m_Bits: 128
+  groundDist_: 0.59
+  atkCool: 0
+  enemeyMask:
+    serializedVersion: 2
+    m_Bits: 8
+  player: {fileID: 1345554698}
+  attackDist: 1.5
+  defaultAttack:
+    offset: {x: 0, y: 0}
+    size: {x: 8, y: 8}
+    drawGizmos: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -711,6 +772,7 @@ GameObject:
   - component: {fileID: 1345554705}
   - component: {fileID: 1345554706}
   - component: {fileID: 1345554707}
+  - component: {fileID: 1345554708}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -801,7 +863,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f55570cd9ab03744ae5d9f87066b5e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 3
   jumpPower: 12
   groundMask_:
     serializedVersion: 2
@@ -967,11 +1028,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBattle
   health: {fileID: 0}
   stat: {fileID: 0}
+  atkCool: 0
   defaultAttack:
     offset: {x: 2, y: 0}
     size: {x: 5, y: 5}
     drawGizmos: 1
-  enemeMask:
+  enemeyMask:
     serializedVersion: 2
     m_Bits: 64
 --- !u!114 &1345554707
@@ -989,6 +1051,35 @@ MonoBehaviour:
   health: 0
   maxHealth: 50
   isDeath: 0
+--- !u!114 &1345554708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345554696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d0851b70d2a954398347e20cb52fb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityStat
+  defaultStat:
+  - Key: attackDamage
+    Value: 3
+  - Key: defense
+    Value: 0
+  - Key: increaseDamage
+    Value: 0
+  - Key: critPer
+    Value: 30
+  - Key: critMul
+    Value: 2
+  - Key: hurtDamage
+    Value: 0
+  - Key: atkSpeed
+    Value: 1
+  - Key: moveSpeed
+    Value: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
