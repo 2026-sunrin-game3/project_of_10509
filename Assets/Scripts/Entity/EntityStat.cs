@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-
 public enum MathType
 {
     Increase,
@@ -10,11 +9,9 @@ public enum MathType
 }
 public class EntityStat : MonoBehaviour
 {
-    //공격력 공속 방어력 주피증 받피증 치확 이속
     Dictionary<string, float> baseValue = new();
     Dictionary<string, float> resultValue = new();
     public List<Buf> bufs = new();
-
     public struct Buf
     {
         public string Key;
@@ -30,16 +27,17 @@ public class EntityStat : MonoBehaviour
     [SerializeField]
     List<StatValue> defaultStat = new()
     {
-        new StatValue{ Key = "attackDamage", Value = 3 },
-        new StatValue{ Key = "defense", Value = 0 },
-        new StatValue{ Key = "increaseDamage", Value = 0 },
-        new StatValue{ Key = "critPer", Value = 30 },
-        new StatValue{ Key = "critMul", Value = 1 },
-        new StatValue{ Key = "hurtDamage", Value = 0 },
-        new StatValue{ Key = "atkSpeed", Value = 1 },
-        new StatValue{ Key = "moveSpeed", Value = 3 },
+        new StatValue{Key="attackDamage", Value=3},
+        new StatValue{Key="defense", Value=0},
+        new StatValue{Key="increaseDamage", Value=0},
+        new StatValue{Key="critPer", Value=30},
+        new StatValue{Key="critMul", Value=0},
+        new StatValue{Key="hurtDamage", Value=0},
+        new StatValue{Key="atkSpeed", Value=0},
+        new StatValue{Key="moveSpeed", Value=0},
     };
-    public void Start()
+
+    void Start()
     {
         foreach (StatValue val in defaultStat)
         {
@@ -47,16 +45,19 @@ public class EntityStat : MonoBehaviour
             Calc(val.Key);
         }
     }
-
     public float GetResultValue(string key)
+    {
+        return resultValue[key];
+    }
+    public float GetBaseValue(string key)
     {
         return baseValue[key];
     }
 
-    public float Calc(string Key)
+    public float Calc(string key)
     {
-        float value = baseValue[Key];
-        float increase = 1;
+        float value = baseValue[key];
+        float increase = 120;
 
         foreach (Buf buf in bufs)
         {
@@ -76,6 +77,7 @@ public class EntityStat : MonoBehaviour
                     break;
             }
         }
-        return resultValue[Key] = value * increase * 0.01f;
+
+        return resultValue[key] = value * increase * 0.01f;
     }
 }

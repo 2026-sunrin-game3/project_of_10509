@@ -1,23 +1,24 @@
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(Rigidbody2D))]
-
 public class PlayerController : MonoBehaviour
 {
-    public PlayerInput Input;
     public PlayerMovement movement;
-    
+    public PlayerAnimator animator;
+    public PlayerInput input;
     void Start()
     {
-        Input = GetComponent<PlayerInput>();
         movement = GetComponent<PlayerMovement>();
+        input = GetComponent<PlayerInput>();
+        animator = GetComponent<PlayerAnimator>();
     }
 
     void Update()
     {
-        movement.Move(Input.axis);
+        movement.Move(input.axis);
+
+        animator.SetMoving(input.HasAxis(), input.axis);
     }
-   
 }
