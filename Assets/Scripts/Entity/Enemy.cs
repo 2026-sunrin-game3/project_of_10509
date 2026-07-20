@@ -11,11 +11,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] float groundDist_ = 0.5f;
     public float atkCool;
     [SerializeField] LayerMask enemeyMask;
+    [SerializeField] DamageIndicator indicator;
     private void Start()
     {
         health = GetComponent<EntityHealth>();
         stat = GetComponent<EntityStat>();
-        rigid = GetComponent<Rigidbody2D>();    
+        rigid = GetComponent<Rigidbody2D>();
+        health.OnDamage(OnHurt);
     }
 
     void Update()
@@ -96,4 +98,16 @@ public class Enemy : MonoBehaviour
     {
 
     }
+
+    void Ondeath(EntityHealth.Context ctx)
+    {
+        Destroy(gameObject);
+    }
+
+    void OnHurt(EntityHealth.Context ctx)
+    {
+        indicator.IndicateDamage(ctx.damage, transform.position + new Vector3(Random.Range(-0.3f, 0.3f), 1), Color.orange);
+    }
+
+
 }

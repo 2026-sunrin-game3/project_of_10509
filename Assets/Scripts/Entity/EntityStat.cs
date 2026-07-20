@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 public enum MathType
 {
     Increase,
@@ -59,8 +60,15 @@ public class EntityStat : MonoBehaviour
         float value = baseValue[key];
         float increase = 120;
 
+        
+
         foreach (Buf buf in bufs)
         {
+            if (buf.Key != key)
+            {
+                continue;
+            }
+
             switch (buf.mathType)
             {
                 case MathType.Increase:
