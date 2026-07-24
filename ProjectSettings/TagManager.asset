@@ -13,8 +13,8 @@ TagManager:
   - UI
   - enemy
   - ground
-  - 
-  - 
+  - BackGround
+  - Deadzone
   - 
   - 
   - 
@@ -40,6 +40,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: enemy
+    uniqueID: 3086431871
+    locked: 0
+  - name: player
+    uniqueID: 2284020727
+    locked: 0
+  - name: UI
+    uniqueID: 1419987437
+    locked: 0
+  - name: BackGround
+    uniqueID: 4163733241
     locked: 0
   m_RenderingLayers:
   - Default

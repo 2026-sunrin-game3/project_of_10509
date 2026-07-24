@@ -1,16 +1,26 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class DamageIndicator : MonoBehaviour
 {
     [SerializeField] Text text;
-    [SerializeField] float time, floatingScale;
+
+    [SerializeField] float time , floatingSclae;
+
     public static DamageIndicator Instance = null;
 
-    private void Start()
+    void Start()
+    {
+        Instance = this;
+    }
+
+
+    void Update()
     {
         time += Time.deltaTime;
-        transform.Translate(Vector2.up * floatingScale * Time.deltaTime);
+
+        transform.Translate(Vector2.up * floatingSclae * Time.deltaTime);
 
         if (time > 0.65f)
         {
@@ -18,11 +28,12 @@ public class DamageIndicator : MonoBehaviour
         }
     }
 
-    public void IndicateDamage(float damage, Vector2 pos, Color color)
+
+    public void IndicateDamage(float damage , Vector2 pos , Color color)
     {
-        DamageIndicator indicator = Instantiate(this, pos, Quaternion.identity);
+        DamageIndicator indicator = Instantiate(this , pos , Quaternion.identity); 
         indicator.text.text = Mathf.Round(damage).ToString();
         indicator.text.color = color;
     }
-    
+
 }

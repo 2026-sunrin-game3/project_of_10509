@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public enum MathType
 {
     Increase,
@@ -8,10 +11,12 @@ public enum MathType
     Add,
     Remove
 }
+
 public class EntityStat : MonoBehaviour
 {
-    Dictionary<string, float> baseValue = new();
-    Dictionary<string, float> resultValue = new();
+    Dictionary<string , float> baseValue = new();
+    Dictionary<string , float> resultValue = new();
+
     public List<Buf> bufs = new();
     public struct Buf
     {
@@ -19,23 +24,25 @@ public class EntityStat : MonoBehaviour
         public MathType mathType;
         public float Value;
     }
+    
     [System.Serializable]
     struct StatValue
     {
         public string Key;
         public float Value;
     }
+    
     [SerializeField]
     List<StatValue> defaultStat = new()
     {
-        new StatValue{Key="attackDamage", Value=3},
-        new StatValue{Key="defense", Value=0},
-        new StatValue{Key="increaseDamage", Value=0},
-        new StatValue{Key="critPer", Value=30},
-        new StatValue{Key="critMul", Value=0},
-        new StatValue{Key="hurtDamage", Value=0},
-        new StatValue{Key="atkSpeed", Value=0},
-        new StatValue{Key="moveSpeed", Value=0},
+        new StatValue{Key = "attackDamage" , Value = 3} ,
+        new StatValue{Key = "defense" , Value = 0} ,
+        new StatValue{Key = "increaseDamage" , Value = 0} ,
+        new StatValue{Key = "critPer" , Value = 3} ,
+        new StatValue{Key = "critMul" , Value = 0} ,
+        new StatValue{Key = "hurtDamage" , Value = 0} ,
+        new StatValue{Key = "atkSpeed" , Value = 0} ,
+        new StatValue{Key = "moveSpeed" , Value = 0} ,
     };
 
     void Start()
@@ -46,10 +53,12 @@ public class EntityStat : MonoBehaviour
             Calc(val.Key);
         }
     }
+
     public float GetResultValue(string key)
     {
         return resultValue[key];
     }
+
     public float GetBaseValue(string key)
     {
         return baseValue[key];
@@ -58,16 +67,11 @@ public class EntityStat : MonoBehaviour
     public float Calc(string key)
     {
         float value = baseValue[key];
-        float increase = 120;
-
-        
+        float increase = 100;
 
         foreach (Buf buf in bufs)
         {
-            if (buf.Key != key)
-            {
-                continue;
-            }
+            if (buf.Key != key) continue;
 
             switch (buf.mathType)
             {
